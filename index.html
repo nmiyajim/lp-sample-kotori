@@ -1,0 +1,285 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>おかたづけ便ことり｜不用品回収（ポートフォリオ用の架空サイト）</title>
+<meta name="description" content="ポートフォリオ用に制作した、架空の不用品回収サービスのスマホ向けLPです。">
+<meta name="robots" content="noindex">
+<style>
+  :root{
+    --main:#2f7d6d; --main-dark:#235f53; --accent:#f2a33a; --line:#06c755;
+    --text:#2b2b2b; --sub:#666; --bg:#f7f5f0; --white:#fff; --border:#e3ded3;
+    --radius:14px;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth;scroll-padding-top:64px}
+  body{font-family:"Hiragino Sans","Noto Sans JP","Yu Gothic",sans-serif;color:var(--text);background:#e9e6df;line-height:1.75;font-size:16px;-webkit-text-size-adjust:100%}
+  img,svg{display:block;max-width:100%}
+  a{color:inherit}
+  .page{max-width:480px;margin:0 auto;background:var(--bg);min-height:100vh;padding-bottom:84px;box-shadow:0 0 24px rgba(0,0,0,.06)}
+
+  /* ヘッダー */
+  .header{position:sticky;top:0;z-index:20;display:flex;align-items:center;justify-content:space-between;height:56px;padding:0 16px;background:var(--white);border-bottom:1px solid var(--border)}
+  .logo{display:flex;align-items:center;gap:8px;font-weight:700;font-size:17px;text-decoration:none;color:var(--main-dark)}
+  .menu-btn{width:44px;height:44px;border:0;background:none;cursor:pointer;display:grid;place-items:center}
+  .menu-btn span,.menu-btn span::before,.menu-btn span::after{display:block;width:22px;height:2px;background:var(--text);position:relative;transition:.25s;content:""}
+  .menu-btn span::before{position:absolute;top:-7px}
+  .menu-btn span::after{position:absolute;top:7px}
+  .menu-btn[aria-expanded="true"] span{background:transparent}
+  .menu-btn[aria-expanded="true"] span::before{top:0;transform:rotate(45deg)}
+  .menu-btn[aria-expanded="true"] span::after{top:0;transform:rotate(-45deg)}
+  .nav{position:absolute;top:56px;left:0;right:0;background:var(--white);border-bottom:1px solid var(--border);display:none}
+  .nav.open{display:block}
+  .nav a{display:block;padding:14px 20px;text-decoration:none;border-top:1px solid var(--border);font-weight:600}
+
+  /* ファーストビュー */
+  .hero{background:linear-gradient(160deg,#3a8f7e 0%,#2f7d6d 55%,#235f53 100%);color:var(--white);padding:28px 20px 32px;position:relative;overflow:hidden}
+  .hero .badge{display:inline-block;background:var(--accent);color:#3a2500;font-weight:700;font-size:13px;padding:4px 12px;border-radius:999px}
+  .hero h1{font-size:27px;line-height:1.45;margin:14px 0 10px;letter-spacing:.02em}
+  .hero h1 em{font-style:normal;color:#ffe2a8}
+  .hero p{font-size:15px;opacity:.95}
+  .hero-illust{margin:18px auto 0;width:220px}
+  .price-box{margin-top:18px;background:var(--white);color:var(--text);border-radius:var(--radius);padding:14px 16px;text-align:center}
+  .price-box small{display:block;color:var(--sub);font-size:12px}
+  .price-box strong{font-size:30px;color:var(--main-dark)}
+  .price-box strong span{font-size:16px}
+  .points{display:flex;gap:8px;margin-top:14px}
+  .points li{flex:1;list-style:none;background:rgba(255,255,255,.14);border-radius:10px;padding:8px 4px;text-align:center;font-size:12.5px;font-weight:700;line-height:1.4}
+
+  /* 共通セクション */
+  section{padding:40px 20px}
+  .sec-title{text-align:center;font-size:21px;line-height:1.5;margin-bottom:22px}
+  .sec-title small{display:block;color:var(--main);font-size:12px;letter-spacing:.15em;font-weight:700}
+  .white{background:var(--white)}
+
+  /* お悩み */
+  .worry li{list-style:none;background:var(--white);border:1px solid var(--border);border-radius:10px;padding:12px 14px 12px 40px;margin-bottom:10px;position:relative;font-weight:600}
+  .worry li::before{content:"";position:absolute;left:14px;top:50%;width:16px;height:16px;margin-top:-8px;border-radius:4px;background:var(--main);
+    -webkit-mask:url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 16 16"><path d="M3 8.5l3 3 7-7" stroke="black" stroke-width="2.4" fill="none" stroke-linecap="round"/></svg>') center/12px no-repeat,linear-gradient(#000,#000);
+    -webkit-mask-composite:xor;mask-composite:exclude}
+  .worry .answer{margin-top:18px;text-align:center;font-weight:700;font-size:18px;color:var(--main-dark)}
+
+  /* 選ばれる理由 */
+  .reason{display:flex;gap:14px;align-items:flex-start;padding:16px 0;border-bottom:1px dashed var(--border)}
+  .reason:last-child{border-bottom:0}
+  .reason .num{flex:0 0 44px;height:44px;border-radius:50%;background:var(--main);color:var(--white);display:grid;place-items:center;font-weight:700;font-size:18px}
+  .reason h3{font-size:17px;line-height:1.5;margin-bottom:4px}
+  .reason p{font-size:14.5px;color:var(--sub)}
+
+  /* 料金 */
+  .plan{background:var(--white);border:2px solid var(--border);border-radius:var(--radius);padding:18px;margin-bottom:14px;position:relative}
+  .plan.recommend{border-color:var(--accent)}
+  .plan .tag{position:absolute;top:-12px;left:16px;background:var(--accent);color:#3a2500;font-size:12px;font-weight:700;padding:2px 10px;border-radius:999px}
+  .plan h3{font-size:17px}
+  .plan .yen{font-size:28px;font-weight:700;color:var(--main-dark)}
+  .plan .yen small{font-size:13px;font-weight:400;color:var(--sub)}
+  .plan p{font-size:14px;color:var(--sub)}
+  .note{font-size:12.5px;color:var(--sub);margin-top:6px}
+
+  /* 流れ */
+  .flow{counter-reset:step}
+  .flow li{list-style:none;position:relative;padding:0 0 22px 52px}
+  .flow li::before{counter-increment:step;content:counter(step);position:absolute;left:0;top:0;width:36px;height:36px;border-radius:50%;background:var(--white);border:2px solid var(--main);color:var(--main);font-weight:700;display:grid;place-items:center}
+  .flow li::after{content:"";position:absolute;left:17px;top:38px;bottom:2px;width:2px;background:var(--border)}
+  .flow li:last-child::after{display:none}
+  .flow h3{font-size:16px}
+  .flow p{font-size:14px;color:var(--sub)}
+
+  /* エリア */
+  .area{background:var(--white);border-radius:var(--radius);padding:16px;font-size:14.5px}
+  .area strong{color:var(--main-dark)}
+
+  /* FAQ */
+  details{background:var(--white);border:1px solid var(--border);border-radius:10px;margin-bottom:10px}
+  summary{list-style:none;cursor:pointer;padding:14px 44px 14px 16px;font-weight:700;position:relative}
+  summary::-webkit-details-marker{display:none}
+  summary::before{content:"Q";color:var(--main);margin-right:8px}
+  summary::after{content:"";position:absolute;right:18px;top:50%;width:9px;height:9px;border-right:2px solid var(--sub);border-bottom:2px solid var(--sub);transform:translateY(-70%) rotate(45deg);transition:.2s}
+  details[open] summary::after{transform:translateY(-30%) rotate(-135deg)}
+  details p{padding:0 16px 14px;font-size:14.5px;color:var(--sub)}
+
+  /* 最後のCTA */
+  .last-cta{background:var(--main-dark);color:var(--white);text-align:center}
+  .last-cta h2{font-size:21px;line-height:1.5;margin-bottom:8px}
+  .last-cta p{font-size:14px;opacity:.9;margin-bottom:18px}
+  .btn{display:flex;align-items:center;justify-content:center;gap:8px;min-height:56px;border-radius:999px;font-weight:700;font-size:17px;text-decoration:none;margin-bottom:12px}
+  .btn-tel{background:var(--accent);color:#3a2500}
+  .btn-line{background:var(--line);color:var(--white)}
+
+  footer{text-align:center;font-size:12px;color:var(--sub);padding:24px 16px}
+  footer .disclaimer{display:inline-block;margin-top:8px;padding:6px 10px;border:1px solid var(--border);border-radius:6px;background:var(--white)}
+
+  /* 画面下に固定するCTA */
+  .fixed-cta{position:fixed;left:0;right:0;bottom:0;z-index:30;display:flex;gap:8px;padding:10px 12px calc(10px + env(safe-area-inset-bottom));background:rgba(255,255,255,.96);border-top:1px solid var(--border);max-width:480px;margin:0 auto;
+    transform:translateY(110%);transition:transform .3s}
+  .fixed-cta.show{transform:none}
+  .fixed-cta a{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;min-height:56px;border-radius:12px;text-decoration:none;font-weight:700;font-size:15px;line-height:1.3}
+  .fixed-cta a small{font-size:11px;font-weight:400}
+  .fixed-cta .tel{background:var(--accent);color:#3a2500}
+  .fixed-cta .line{background:var(--line);color:var(--white)}
+
+  @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.fixed-cta,.menu-btn span{transition:none}}
+</style>
+</head>
+<body>
+<div class="page">
+
+  <header class="header">
+    <a href="#top" class="logo" aria-label="おかたづけ便ことり トップへ">
+      <svg width="28" height="28" viewBox="0 0 28 28" aria-hidden="true"><circle cx="14" cy="14" r="14" fill="#2f7d6d"/><path d="M8 16c2-5 8-7 12-4-1 4-6 7-12 4z" fill="#fff"/><circle cx="17" cy="13" r="1.2" fill="#2f7d6d"/></svg>
+      おかたづけ便ことり
+    </a>
+    <button class="menu-btn" aria-label="メニューを開く" aria-expanded="false" aria-controls="nav"><span></span></button>
+    <nav class="nav" id="nav">
+      <a href="#reason">選ばれる理由</a>
+      <a href="#price">料金プラン</a>
+      <a href="#flow">ご依頼の流れ</a>
+      <a href="#faq">よくある質問</a>
+    </nav>
+  </header>
+
+  <main id="top">
+    <div class="hero" id="hero">
+      <span class="badge">お見積もり無料・当日対応OK</span>
+      <h1>いらない物、<br><em>まるごと</em>おまかせ。<br>軽トラ積み放題プラン</h1>
+      <p>家具1点からお部屋まるごとまで。スタッフが運び出しまで行うので、重い物もそのままで大丈夫です。</p>
+      <svg class="hero-illust" viewBox="0 0 220 120" role="img" aria-label="荷物を積んだ軽トラックのイラスト">
+        <rect x="0" y="104" width="220" height="4" rx="2" fill="#ffffff" opacity=".35"/>
+        <rect x="18" y="40" width="112" height="56" rx="6" fill="#ffffff"/>
+        <rect x="26" y="22" width="34" height="26" rx="3" fill="#f2a33a"/>
+        <rect x="64" y="14" width="40" height="34" rx="3" fill="#ffe2a8"/>
+        <rect x="70" y="26" width="28" height="3" rx="1.5" fill="#d8b46a"/>
+        <rect x="108" y="28" width="16" height="20" rx="3" fill="#cfe7e1"/>
+        <path d="M130 52h40l22 22v22h-62z" fill="#ffffff"/>
+        <path d="M140 58h26l14 14h-40z" fill="#9fd1c6"/>
+        <circle cx="52" cy="98" r="12" fill="#2b2b2b"/><circle cx="52" cy="98" r="5" fill="#cfcfcf"/>
+        <circle cx="166" cy="98" r="12" fill="#2b2b2b"/><circle cx="166" cy="98" r="5" fill="#cfcfcf"/>
+      </svg>
+      <div class="price-box">
+        <small>軽トラ積み放題（作業費・運搬費込み）</small>
+        <strong>9,800<span>円〜（税込）</span></strong>
+      </div>
+      <ul class="points">
+        <li>追加料金<br>なし</li>
+        <li>最短<br>当日回収</li>
+        <li>土日祝も<br>対応</li>
+      </ul>
+    </div>
+
+    <section>
+      <h2 class="sec-title"><small>WORRY</small>こんなお悩みありませんか？</h2>
+      <ul class="worry">
+        <li>引っ越しまでに大きな家具を処分したい</li>
+        <li>粗大ごみの予約が数週間先までいっぱい</li>
+        <li>重くて自分では運び出せない</li>
+        <li>実家の片付けをどこから始めればいいか分からない</li>
+      </ul>
+      <p class="answer">ことりにまとめてご相談ください！</p>
+    </section>
+
+    <section class="white" id="reason">
+      <h2 class="sec-title"><small>REASON</small>選ばれる3つの理由</h2>
+      <div class="reason">
+        <div class="num">1</div>
+        <div><h3>お見積もり後の追加料金なし</h3><p>作業前にお伝えした金額から増えることはありません。ご納得いただいてから作業を始めます。</p></div>
+      </div>
+      <div class="reason">
+        <div class="num">2</div>
+        <div><h3>運び出しまですべておまかせ</h3><p>2階からの搬出や解体が必要な家具もスタッフが対応します。立ち会いは最初と最後だけでOKです。</p></div>
+      </div>
+      <div class="reason">
+        <div class="num">3</div>
+        <div><h3>まだ使える物は買取でお値引き</h3><p>家電や家具は状態に応じて買取し、回収費用から差し引きます。</p></div>
+      </div>
+    </section>
+
+    <section id="price">
+      <h2 class="sec-title"><small>PRICE</small>料金プラン</h2>
+      <div class="plan">
+        <h3>単品回収</h3>
+        <div class="yen">2,000<small>円〜</small></div>
+        <p>冷蔵庫・ソファ・ベッドなど1点から</p>
+      </div>
+      <div class="plan recommend">
+        <span class="tag">いちばん人気</span>
+        <h3>軽トラ積み放題</h3>
+        <div class="yen">9,800<small>円〜</small></div>
+        <p>ワンルームの引っ越し前の片付けにおすすめ</p>
+      </div>
+      <div class="plan">
+        <h3>2tトラック積み放題</h3>
+        <div class="yen">39,800<small>円〜</small></div>
+        <p>2LDK〜一軒家まるごとのお片付けに</p>
+      </div>
+      <p class="note">※表示はすべて税込です。※この料金は架空のサンプルです。</p>
+    </section>
+
+    <section class="white" id="flow">
+      <h2 class="sec-title"><small>FLOW</small>ご依頼の流れ</h2>
+      <ol class="flow">
+        <li><h3>お電話・LINEでご相談</h3><p>回収したい物の写真をLINEで送っていただくと、目安の金額をお伝えできます。</p></li>
+        <li><h3>無料お見積もり</h3><p>ご自宅に伺い、正式なお見積もりをお出しします。</p></li>
+        <li><h3>回収作業</h3><p>ご納得いただけたらそのまま作業開始。最短30分で完了します。</p></li>
+        <li><h3>お支払い</h3><p>作業完了を確認していただいてからのお支払いです。</p></li>
+      </ol>
+    </section>
+
+    <section>
+      <h2 class="sec-title"><small>AREA</small>対応エリア</h2>
+      <div class="area">
+        <p><strong>〇〇市全域</strong>と周辺の市町村に対応しています。</p>
+        <p>エリア外の方もお気軽にご相談ください。</p>
+      </div>
+    </section>
+
+    <section class="white" id="faq">
+      <h2 class="sec-title"><small>FAQ</small>よくある質問</h2>
+      <details><summary>当日でも来てもらえますか？</summary><p>空き状況によっては当日伺えます。お急ぎの場合はお電話でご相談ください。</p></details>
+      <details><summary>立ち会いができなくても大丈夫ですか？</summary><p>事前にお見積もりと鍵の受け渡し方法を決めておけば、立ち会いなしでも対応できます。</p></details>
+      <details><summary>支払い方法は何がありますか？</summary><p>現金のほか、クレジットカードと各種電子マネーに対応しています。</p></details>
+      <details><summary>家電リサイクル品も回収できますか？</summary><p>テレビ・冷蔵庫・洗濯機・エアコンも回収できます。リサイクル料金は別途かかります。</p></details>
+    </section>
+
+    <section class="last-cta">
+      <h2>まずは無料お見積もりから</h2>
+      <p>写真を送るだけで、目安の金額が分かります。</p>
+      <a class="btn btn-tel" href="tel:000-0000-0000">📞 電話で相談する</a>
+      <a class="btn btn-line" href="#line">LINEで写真を送る</a>
+    </section>
+  </main>
+
+  <footer>
+    <p>© おかたづけ便ことり</p>
+    <p class="disclaimer">※このページはポートフォリオ用に制作した架空のサイトです。<br>店舗・料金・電話番号は実在しません。</p>
+  </footer>
+
+  <div class="fixed-cta" id="fixedCta" aria-label="お問い合わせボタン">
+    <a class="tel" href="tel:000-0000-0000">📞 電話する<small>受付 8:00〜20:00</small></a>
+    <a class="line" href="#line">LINEで相談<small>写真を送るだけ</small></a>
+  </div>
+</div>
+
+<script>
+  // ハンバーガーメニュー（項目を押したら閉じる）
+  const btn = document.querySelector('.menu-btn');
+  const nav = document.getElementById('nav');
+  const setMenu = (open) => {
+    nav.classList.toggle('open', open);
+    btn.setAttribute('aria-expanded', String(open));
+    btn.setAttribute('aria-label', open ? 'メニューを閉じる' : 'メニューを開く');
+  };
+  btn.addEventListener('click', () => setMenu(!nav.classList.contains('open')));
+  nav.querySelectorAll('a').forEach(a => a.addEventListener('click', () => setMenu(false)));
+
+  // ファーストビューを過ぎたら画面下の固定ボタンを表示
+  const cta = document.getElementById('fixedCta');
+  const hero = document.getElementById('hero');
+  if ('IntersectionObserver' in window) {
+    new IntersectionObserver(([e]) => cta.classList.toggle('show', !e.isIntersecting), { threshold: 0.2 }).observe(hero);
+  } else {
+    cta.classList.add('show');
+  }
+</script>
+</body>
+</html>
